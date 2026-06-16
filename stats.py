@@ -8,8 +8,10 @@ def median(numbers):
         return 0
     s = sorted(numbers)
     n = len(s)
-    # bug: returns wrong index for even-length lists
-    return s[n // 2]
+    mid = n // 2
+    if n % 2 == 0:
+        return (s[mid - 1] + s[mid]) / 2
+    return s[mid]
 
 def mode(numbers):
     if not numbers:
@@ -20,17 +22,13 @@ def mode(numbers):
     # bug: returns the first item with max count, but iteration order
     # may not match what tests expect with ties
     max_count = max(counts.values())
-    for n in numbers:
-        if counts[n] == max_count:
-            return n
-    return None
+    return min(n for n, c in counts.items() if c == max_count)
 
 def variance(numbers):
     if len(numbers) < 2:
         return 0
     m = mean(numbers)
-    # bug: uses population variance (n) but tests expect sample variance (n-1)
-    return sum((x - m) ** 2 for x in numbers) / len(numbers)
+    return sum((x - m) ** 2 for x in numbers) / (len(numbers) - 1)
 
 def stddev(numbers):
     return variance(numbers) ** 0.5
